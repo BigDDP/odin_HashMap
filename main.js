@@ -64,61 +64,57 @@ import HashSet from "./HashSet.js"
 
 const hashSet = new HashSet();
 
-hashSet.set('apple', 'red');
-hashSet.set('banana', 'yellow');
-hashSet.set('carrot', 'orange');
-hashSet.set('dog', 'brown');
-hashSet.set('elephant', 'gray');
-hashSet.set('frog', 'green');
-hashSet.set('grape', 'purple');
-hashSet.set('hat', 'black');
-hashSet.set('ice cream', 'white');
-hashSet.set('jacket', 'blue');
-hashSet.set('kite', 'pink');
-hashSet.set('lion', 'golden');
-console.log("1: ", hashSet.entries()); // Should be 12
+hashSet.set('apple');
+hashSet.set('banana');
+hashSet.set('carrot');
+hashSet.set('dog');
+hashSet.set('elephant');
+hashSet.set('frog');
+hashSet.set('grape');
+hashSet.set('hat');
+hashSet.set('ice cream');
+hashSet.set('jacket');
+hashSet.set('kite');
+hashSet.set('lion');
+console.log("1: ", hashSet.entries());
 console.log("1. Load Should be 0.75: ", hashSet.loadFactor);
 console.log("1. Capacity Should be 16: ", hashSet.capacity);
 
-hashSet.set('kite', 'brown');
-hashSet.set('lion', 'red');
-hashSet.set('jacket', 'red');
-console.log("2: ", hashSet.entries()); // Should be 12
+hashSet.set('kite');
+hashSet.set('lion');
+hashSet.set('jacket');
+console.log("2: ", hashSet.entries());
 console.log("2. Load Should be 0.75: ", hashSet.loadFactor);
 console.log("2. Capacity Should be 16: ", hashSet.capacity);
 
-hashSet.set('moon', 'silver')
-console.log("3: ", hashSet.entries()); // Should be 13
+hashSet.set('moon')
+console.log("3: ", hashSet.entries());
 console.log(hashSet)
 console.log("3. Load Should be 0.75: ", hashSet.loadFactor);
 console.log("3. Capacity Should be 32: ", hashSet.capacity);
 
-hashSet.set('ice cream', 'purple');
-hashSet.set('jacket', 'orange');
-hashSet.set('kite', 'violet');
-hashSet.set('lion', 'aqua');
-console.log("4: ", hashSet.entries()); // Should be 13
+hashSet.set('ice cream');
+hashSet.set('jacket');
+hashSet.set('kite');
+hashSet.set('lion');
+console.log("4: ", hashSet.entries());
 console.log("4. Load Should be 0.75: ", hashSet.loadFactor);
 console.log("4. Capacity Should be 32: ", hashSet.capacity);
 
-console.log("5. ", hashSet.keys())
+console.log("5. Length is 13", hashSet.length())
 
-console.log("6. ", hashSet.values())
+console.log("6. {moon, silver}", hashSet.get('moon'))
+console.log("6. {elephant, gray}", hashSet.get('elephant'))
+console.log("6. Error", hashSet.get('34w6'))
 
-console.log("7. Length is 13", hashSet.length())
-
-console.log("8. {moon, silver}", hashSet.get('moon'))
-console.log("8. {elephant, gray}", hashSet.get('elephant'))
-console.log("8. Error", hashSet.get('34w6'))
-
-console.log("9. true", hashSet.has('moon'))
-console.log("9. true", hashSet.has('elephant'))
-console.log("9. False", hashSet.has('34w6'))
+console.log("7. true", hashSet.has('moon'))
+console.log("7. true", hashSet.has('elephant'))
+console.log("7. False", hashSet.has('34w6'))
 
 hashSet.remove('kite')
 hashSet.remove('hat')
 hashSet.remove('ice cream')
-console.log("10. ", hashSet.entries()); // Should be 10
+console.log("8. ", hashSet.entries());
 
 hashSet.clear()
-console.log("11. ", hashashSethMap.entries()); // Should be 0
+console.log("9. ", hashSet.entries());

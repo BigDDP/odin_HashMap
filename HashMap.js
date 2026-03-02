@@ -12,10 +12,10 @@ export default class HashMap {
         const prime = 31;
 
         for (let i = 0; i < key.length; i++) {
-            hashCode = prime * hashCode + key.charCodeAt(i);
+            hashCode = (prime * hashCode + key.charCodeAt(i)) % this.capacity;
         }
 
-    return hashCode % this.capacity;
+    return hashCode;
     }
 
     set(key, value) {        
@@ -123,7 +123,7 @@ export default class HashMap {
                     prev = current.nextNode
                     break;
                 } else {
-                    let prev = current
+                    prev = current
                     current = current.nextNode
                 }
             }

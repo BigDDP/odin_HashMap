@@ -12,13 +12,13 @@ export default class HashSet {
         const prime = 31;
 
         for (let i = 0; i < key.length; i++) {
-            hashCode = prime * hashCode + key.charCodeAt(i);
+            hashCode = (prime * hashCode + key.charCodeAt(i)) % this.capacity;
         }
 
-    return hashCode % this.capacity;
+    return hashCode;
     }
 
-    set(key, value) {        
+    set(key) {        
         let index = this.hash(key);
 
         if (index < 0 || index >= this.buckets.length) {
@@ -27,27 +27,27 @@ export default class HashSet {
 
         if (!this.buckets[index]) {
         if (this.length() >= (this.capacity * this.loadFactor)) {
-            this.expand(key, value);
+            this.expand(key);
             return;
         }
 
             this.buckets[index] = new LinkedList();
-            this.buckets[index].append({[key]: value})
+            this.buckets[index].append(key)
         } else {
             let current = this.buckets[index].head
 
             while (current) {
-                if (key === Object.keys(current.value)[0]) {
-                    current.value = {[key]: value}
+                if (key === current.value) {
+                    current.value = key;
                     break;
                 } else {
                     if (!current.nextNode) {
                         if (this.length() >= (this.capacity * this.loadFactor)) {
-                            this.expand(key, value);
+                            this.expand(key);
                             return;
                         }
 
-                        this.buckets[index].append({[key]: value})
+                        this.buckets[index].append(key)
                         break;
                     }
                     current = current.nextNode
@@ -68,7 +68,7 @@ export default class HashSet {
             let current = this.buckets[index].head
 
             while (current) {
-                if (key === Object.keys(current.value)[0]) {
+                if (key === current.value) {
                     get = current.value;
                     break;
                 } else {
@@ -91,7 +91,7 @@ export default class HashSet {
             let current = this.buckets[index].head
 
             while (current) {
-                if (key === Object.keys(current.value)[0]) {
+                if (key === current.value) {
                     has = true;
                     break;
                 } else {
@@ -115,7 +115,7 @@ export default class HashSet {
             let current = linkedList.head
 
             while (current) {
-                if (key === Object.keys(current.value)[0]) {
+                if (key === current.value) {
                     if (linkedList.head === current) {
                         linkedList.head = current.nextNode
                         break;
@@ -123,7 +123,7 @@ export default class HashSet {
                     prev = current.nextNode
                     break;
                 } else {
-                    let prev = current
+                    prev = current
                     current = current.nextNode
                 }
             }
@@ -136,43 +136,6 @@ export default class HashSet {
             bucket.head = null;
         })
     }
-
-    keys(i = 0, arr = []) {
-        if (i > this.capacity) {
-            return arr;
-        } else {
-            if (!this.buckets[i]) {
-                return this.keys(++i, arr);
-            } else {
-                let bucketArr = []
-                let current = this.buckets[i].head
-                while (current) {
-                    bucketArr.push(Object.keys(current.value)[0])
-                    current = current.nextNode
-                }
-                return this.keys(++i, [...arr, ...bucketArr]);
-            };
-        }
-    }
-
-    values(i = 0, arr = []) {
-        if (i > this.capacity) {
-            return arr;
-        } else {
-            if (!this.buckets[i]) {
-                return this.values(++i, arr);
-            } else {
-                let bucketArr = []
-                let current = this.buckets[i].head
-                while (current) {
-                    bucketArr.push(Object.values(current.value)[0])
-                    current = current.nextNode
-                }
-                return this.values(++i, [...arr, ...bucketArr]);
-            };
-        }
-    }
-
 
     entries(i = 0, arr = []) {
         if (i > this.capacity) {
@@ -193,18 +156,17 @@ export default class HashSet {
     }
 
     length() {
-        return this.entries().length
+        return this.entries().length;
     }
 
-    expand(key, value) {
-        console.log(key, value)
+    expand(key) {
         const data = this.entries()
         this.capacity *= 2
         this.buckets = new Array(this.capacity)
 
-        this.set(key, value) // New Item
+        this.set(key) // New Item
         data.forEach(d => {
-            this.set(Object.keys(d)[0], Object.values(d)[0])
+            this.set(d)
         })   // Populate existing
     }
 }
